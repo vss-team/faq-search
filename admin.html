@@ -95,7 +95,20 @@ td.when { white-space: nowrap; color: var(--muted); font-size: 13px; }
       <div>
         <h2>답을 못 한 질문 TOP 30</h2>
         <div class="scroll"><table><thead><tr><th>횟수</th><th>질문(예)</th></tr></thead><tbody id="unanswered"></tbody></table></div>
-        <p class="msg">AI가 “확인되지 않음”이라고 답했거나, 검색 결과가 없었거나, “찾는 답이 없어요”를 누른 질문입니다. FAQ를 보완할 후보입니다.</p>
+        <p class="msg">AI가 “확인되지 않음”이라고 답했거나, 검색 결과가 없었거나, “찾는 답이 없어요”나 👎를 누른 질문입니다. FAQ를 보완할 후보입니다.</p>
+      </div>
+    </div>
+
+    <div class="tables">
+      <div>
+        <h2>👍 도움이 됐다는 평가가 많은 자료 TOP 30</h2>
+        <div class="scroll"><table><thead><tr><th>횟수</th><th>자료(FAQ·매뉴얼 제목)</th></tr></thead><tbody id="helpfulTop"></tbody></table></div>
+        <p class="msg">현장에서 실제로 해결에 쓰인 자료입니다. 첫 화면 “자주 찾는 FAQ”를 정할 때 참고하세요.</p>
+      </div>
+      <div>
+        <h2>👎 아쉽다는 평가가 많은 자료 TOP 30</h2>
+        <div class="scroll"><table><thead><tr><th>횟수</th><th>자료(FAQ·매뉴얼 제목)</th></tr></thead><tbody id="unhelpfulTop"></tbody></table></div>
+        <p class="msg">내용을 보완하거나 설명을 더 쉽게 고칠 우선순위입니다.</p>
       </div>
     </div>
 
@@ -115,7 +128,8 @@ td.when { white-space: nowrap; color: var(--muted); font-size: 13px; }
   const PAGE = 200;
   const LABEL = {
     ai: "AI 새 답변", cache: "저장된 답변", notfound: "AI가 확인 못 함", miss: "한도 소진(답변 없음)",
-    busy: "AI 한도·혼잡", error: "AI 오류", no_result: "검색 결과 없음", not_found: "찾는 답 없음(버튼)"
+    busy: "AI 한도·혼잡", error: "AI 오류", no_result: "검색 결과 없음", not_found: "찾는 답 없음(버튼)",
+    helpful: "👍 도움됐어요", unhelpful: "👎 아쉬워요"
   };
   const $ = (id) => document.getElementById(id);
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -158,6 +172,7 @@ td.when { white-space: nowrap; color: var(--muted); font-size: 13px; }
       list.forEach((r) => { const tr = el("tr"); tr.append(el("td", String(r.c), "num"), el("td", r.q)); tb.appendChild(tr); });
     };
     fill("top", d.top || []); fill("unanswered", d.unanswered || []);
+    fill("helpfulTop", d.helpfulTop || []); fill("unhelpfulTop", d.unhelpfulTop || []);
   }
 
   function addRows(list) {

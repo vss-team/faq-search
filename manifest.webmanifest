@@ -1,0 +1,15 @@
+{
+  "name": "NHN KCP FAQ",
+  "short_name": "KCP FAQ",
+  "description": "단말기·백오피스 궁금한 점을 Kei에게 물어보세요.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F6F6",
+  "theme_color": "#2196F3",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
